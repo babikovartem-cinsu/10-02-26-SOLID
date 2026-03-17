@@ -6,18 +6,27 @@
         void CreateOrder(Order order);
         void UpdateOrder(Order order);
         void DeleteOrder(int orderId);
+        
+    }
+    public interface ShippingProcess { void ShipOrder(Order order); }
+
+    public interface PaymentProcess {
         void ProcessPayment(Order order);
-        void ShipOrder(Order order);
         void GenerateInvoice(Order order);
-        void SendNotification(Order order);
+    }
+    public interface ReportProcess {
         void GenerateReport(DateTime from, DateTime to);
         void ExportToExcel(string filePath);
+    }
+    public interface DbInteractions {
         void BackupDatabase();
         void RestoreDatabase();
     }
+    public interface Notificator { void SendNotification(Order order); }
 
-    public class OrderManager : IOrderOperations
+    public class OrderManager : IOrderOperations, ShippingProcess, PaymentProcess, ReportProcess, DbInteractions
     {
+    
         public void CreateOrder(Order order)
         {
             Console.WriteLine("Order created");
@@ -90,45 +99,6 @@
         {
             Console.WriteLine("Order deleted by customer");
         }
-
-        public void ProcessPayment(Order order)
-        {
-            throw new NotImplementedException("Customer cannot process payments");
-        }
-
-        public void ShipOrder(Order order)
-        {
-            throw new NotImplementedException("Customer cannot ship orders");
-        }
-
-        public void GenerateInvoice(Order order)
-        {
-            throw new NotImplementedException("Customer cannot generate invoices");
-        }
-
-        public void SendNotification(Order order)
-        {
-            throw new NotImplementedException("Customer cannot send notifications");
-        }
-
-        public void GenerateReport(DateTime from, DateTime to)
-        {
-            throw new NotImplementedException("Customer cannot generate reports");
-        }
-
-        public void ExportToExcel(string filePath)
-        {
-            throw new NotImplementedException("Customer cannot export to Excel");
-        }
-
-        public void BackupDatabase()
-        {
-            throw new NotImplementedException("Customer cannot backup database");
-        }
-
-        public void RestoreDatabase()
-        {
-            throw new NotImplementedException("Customer cannot restore database");
-        }
+        
     }
 }

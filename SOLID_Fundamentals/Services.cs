@@ -2,7 +2,27 @@
 {
     using System;
 
-    public class EmailService
+    
+
+    public class OrderService
+    {
+        public void PlaceOrder(IEmailService EmailService, ISmsService SmsService, Order order)
+        {
+            EmailService.SendEmail(order.CustomerEmail, "Order Confirmation", "Your order has been placed");
+            SmsService.SendPromotion(order.CustomerPhone, "Your order has been placed");
+        }
+    }
+
+    public interface IEmailService 
+    {
+        public void SendEmail(string to, string subject, string body);
+    }
+    public interface ISmsService
+    {
+        public void SendPromotion(string to, string promotion);
+    }
+
+    public class EmailService : IEmailService
     {
         public void SendEmail(string to, string subject, string body)
         {
@@ -10,44 +30,12 @@
         }
     }
 
-    public class SmsService
+
+    public class SmsService : ISmsService
     {
-        public void SendSms(string phoneNumber, string message)
+        public void SendPromotion(string phoneNumber, string message)
         {
             Console.WriteLine($"Sending SMS to {phoneNumber}: {message}");
-        }
-    }
-
-    public class OrderService
-    {
-        private EmailService _emailService;
-        private SmsService _smsService;
-
-        public OrderService()
-        {
-            _emailService = new EmailService();
-            _smsService = new SmsService();
-        }
-
-        public void PlaceOrder(Order order)
-        {
-            _emailService.SendEmail(order.CustomerEmail, "Order Confirmation", "Your order has been placed");
-            _smsService.SendSms(order.CustomerPhone, "Your order has been placed");
-        }
-    }
-
-    public class NotificationService
-    {
-        private EmailService _emailService;
-
-        public NotificationService()
-        {
-            _emailService = new EmailService();
-        }
-
-        public void SendPromotion(string email, string promotion)
-        {
-            _emailService.SendEmail(email, "Special Promotion", promotion);
         }
     }
 }

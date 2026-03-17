@@ -36,22 +36,28 @@ namespace SOLID_Fundamentals
             }
         }
 
-        public void GenerateMonthlyReport()
-        {
-            decimal totalRevenue = orders.Sum(o => o.TotalAmount);
-            int totalOrders = orders.Count;
-            Console.WriteLine($"Monthly Report: {totalOrders} orders, Revenue: {totalRevenue:C}");
-        }
+        
 
-        public void ExportToExcel(string filePath)
-        {
-            Console.WriteLine($"Exporting orders to {filePath}");
-        }
+       
 
         private void ProcessPayment(string paymentMethod, decimal amount) { }
         private void UpdateInventory(List<string> items) { }
         private void SendEmail(string to, string message) { }
         private void LogToDatabase(string message) { }
         private void GenerateReceipt(Order order) { }
+    }
+
+    public class MonthlyReportGenerator {
+
+        public void GenerateMonthlyReport(List<Order> orders)
+        {
+            decimal totalRevenue = orders.Sum(o => o.TotalAmount);
+            int totalOrders = orders.Count;
+            Console.WriteLine($"Monthly Report: {totalOrders} orders, Revenue: {totalRevenue:C}");
+        }
+        public void ExportToExcel(string filePath)
+        {
+            Console.WriteLine($"Exporting orders to {filePath}");
+        }
     }
 }
